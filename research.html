@@ -1,0 +1,1180 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Alpha Advised — Market Research</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Syne:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    /* ══════════════════════════════════
+       DESIGN TOKENS — LIGHT & DARK
+    ══════════════════════════════════ */
+    :root,
+    [data-theme="light"] {
+      --bg:        #F8F6F1;
+      --bg-2:      #EEEADF;
+      --bg-3:      #E6DDCD;
+      --primary:   #0F2E2E;
+      --secondary: #184D47;
+      --accent:    #C6A75E;
+      --accent-2:  #A88A3D;
+      --text:      #222222;
+      --text-2:    #3D5452;
+      --muted:     #7A8B88;
+      --silver:    #4A5E5B;
+      --border:    rgba(15,46,46,0.12);
+      --border-sm: rgba(15,46,46,0.06);
+      --shadow:    rgba(15,46,46,0.09);
+      --shadow-lg: rgba(15,46,46,0.18);
+      --glow:      rgba(198,167,94,0.1);
+      --nav-bg:    rgba(248,246,241,0.88);
+      --logo-blend: multiply;
+    }
+
+    [data-theme="dark"] {
+      --bg:        #0F2E2E;
+      --bg-2:      #0B2424;
+      --bg-3:      #184D47;
+      --primary:   #F0EDE6;
+      --secondary: #C6A75E;
+      --accent:    #C6A75E;
+      --accent-2:  #D4B870;
+      --text:      #F0EDE6;
+      --text-2:    #A8BDB9;
+      --muted:     #6B908B;
+      --silver:    #BFCFCC;
+      --border:    rgba(198,167,94,0.15);
+      --border-sm: rgba(198,167,94,0.07);
+      --shadow:    rgba(0,0,0,0.3);
+      --shadow-lg: rgba(0,0,0,0.55);
+      --glow:      rgba(198,167,94,0.07);
+      --nav-bg:    rgba(15,46,46,0.88);
+      --logo-blend: screen;
+    }
+
+    /* ══════════════════════════════════
+       BASE
+    ══════════════════════════════════ */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Syne', sans-serif;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+      transition: background 0.35s ease, color 0.35s ease;
+    }
+
+    /* Grain overlay */
+    body::after {
+      content: '';
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 9000;
+      opacity: 0.18;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)' opacity='0.12'/%3E%3C/svg%3E");
+      transition: opacity 0.35s ease;
+    }
+    [data-theme="dark"] body::after { opacity: 0.32; }
+
+    /* ── Nav ── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 500;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1.25rem 5rem;
+      background: var(--nav-bg);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--border);
+      transition: background 0.35s ease, border-color 0.35s ease;
+    }
+
+    .nav-brand {
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+      text-decoration: none;
+    }
+
+    .nav-brand img {
+      height: 36px;
+      width: auto;
+      mix-blend-mode: var(--logo-blend);
+      filter: brightness(1.05);
+      transition: mix-blend-mode 0.01s;
+    }
+
+    .nav-wordmark {
+      font-family: 'Syne', sans-serif;
+      font-weight: 800;
+      font-size: 1rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--primary);
+      transition: color 0.35s;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 2.5rem;
+    }
+
+    .nav-links a {
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--muted);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--primary); }
+    .nav-links a.nav-active { color: var(--accent); }
+
+    /* ── Section chrome ── */
+    .section-tag {
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 1.1rem;
+    }
+    .section-tag::before { content: ''; width: 28px; height: 1px; background: var(--accent); flex-shrink: 0; }
+
+    /* ── Footer ── */
+    footer {
+      background: #0F2E2E;
+      border-top: 1px solid rgba(198,167,94,0.12);
+    }
+    .footer-top {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr 1fr 1fr;
+      gap: 4rem;
+      padding: 5rem 5rem 4rem;
+      border-bottom: 1px solid rgba(198,167,94,0.08);
+    }
+    .footer-brand-logo {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      text-decoration: none;
+      margin-bottom: 1.25rem;
+    }
+    .footer-brand-logo img { height: 32px; mix-blend-mode: screen; filter: brightness(1.15); }
+    .footer-brand-logo span {
+      font-family: 'Syne', sans-serif;
+      font-weight: 800;
+      font-size: 0.95rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: #F0EDE6;
+    }
+    .footer-tagline { font-size: 0.875rem; line-height: 1.7; color: #6B908B; max-width: 260px; }
+    .footer-col-title {
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: #BFCFCC;
+      margin-bottom: 1.25rem;
+    }
+    .footer-links-list { display: flex; flex-direction: column; gap: 0.75rem; list-style: none; }
+    .footer-links-list a { font-size: 0.875rem; color: #6B908B; text-decoration: none; transition: color 0.2s; }
+    .footer-links-list a:hover { color: #F0EDE6; }
+    .footer-bottom { display: flex; align-items: center; justify-content: space-between; padding: 1.75rem 5rem; }
+    .footer-copy { font-size: 0.75rem; color: rgba(107,144,139,0.6); letter-spacing: 0.05em; }
+    .footer-social { display: flex; gap: 1.25rem; }
+    .footer-social a {
+      width: 34px; height: 34px;
+      border: 1px solid rgba(198,167,94,0.15);
+      display: flex; align-items: center; justify-content: center;
+      color: #6B908B;
+      text-decoration: none;
+      transition: border-color 0.2s, color 0.2s;
+    }
+    .footer-social a:hover { border-color: #C6A75E; color: #C6A75E; }
+    .footer-social svg { width: 14px; height: 14px; }
+
+    /* Reveal system */
+    .reveal { opacity: 0; transform: translateY(28px); transition: opacity 0.8s cubic-bezier(.22,1,.36,1), transform 0.8s cubic-bezier(.22,1,.36,1); }
+    .reveal.in { opacity: 1; transform: translateY(0); }
+    .d1 { transition-delay: 0.08s; }
+    .d2 { transition-delay: 0.16s; }
+    .d3 { transition-delay: 0.24s; }
+
+    /* Scrollbar */
+    ::-webkit-scrollbar { width: 4px; }
+    ::-webkit-scrollbar-track { background: var(--bg); }
+    ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 2px; }
+
+    /* ══════════════════════════════════════════
+       RESEARCH PAGE — SPECIFIC STYLES
+    ══════════════════════════════════════════ */
+
+    /* ── Page Header ── */
+    .research-header {
+      position: relative;
+      padding: 9rem 5rem 4.5rem;
+      overflow: hidden;
+      border-bottom: 1px solid var(--border);
+      background: var(--bg-2);
+      transition: background 0.35s ease, border-color 0.35s ease;
+    }
+
+    .research-header-grid {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(var(--border-sm) 1px, transparent 1px),
+        linear-gradient(90deg, var(--border-sm) 1px, transparent 1px);
+      background-size: 72px 72px;
+      mask-image: radial-gradient(ellipse 85% 90% at 60% 40%, black 15%, transparent 70%);
+    }
+
+    .research-header-content {
+      position: relative;
+      z-index: 2;
+      max-width: 700px;
+    }
+
+    .research-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(3rem, 6vw, 5.5rem);
+      font-weight: 300;
+      line-height: 0.95;
+      letter-spacing: -0.025em;
+      color: var(--primary);
+      margin-bottom: 1.25rem;
+      margin-top: 0.75rem;
+      transition: color 0.35s;
+    }
+    .research-title em { font-style: italic; color: var(--accent); }
+
+    .research-subtitle {
+      font-size: 1rem;
+      font-weight: 400;
+      line-height: 1.75;
+      color: var(--muted);
+      max-width: 480px;
+    }
+
+    .research-header-label {
+      position: absolute;
+      bottom: 1.75rem;
+      right: 5rem;
+      font-size: 0.65rem;
+      font-weight: 600;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: var(--muted);
+      opacity: 0.5;
+    }
+
+    /* ── Research Body Layout ── */
+    .research-body {
+      display: grid;
+      grid-template-columns: 280px 1fr;
+      min-height: calc(100vh - 5rem);
+    }
+
+    /* ── Sidebar ── */
+    .research-sidebar {
+      border-right: 1px solid var(--border);
+      padding: 2.75rem 1.75rem;
+      position: sticky;
+      top: 5rem;
+      height: calc(100vh - 5rem);
+      overflow-y: auto;
+      background: var(--bg);
+      scrollbar-width: thin;
+      scrollbar-color: var(--border) transparent;
+      transition: background 0.35s ease, border-color 0.35s ease;
+    }
+
+    .sidebar-section-title {
+      font-size: 0.62rem;
+      font-weight: 700;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 1rem;
+    }
+
+    .filter-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+      margin-bottom: 0;
+    }
+
+    .filter-chip {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      width: 100%;
+      padding: 0.6rem 0.85rem;
+      background: transparent;
+      border: 1px solid transparent;
+      border-radius: 2px;
+      cursor: pointer;
+      font-family: 'Syne', sans-serif;
+      font-size: 0.8rem;
+      font-weight: 500;
+      color: var(--muted);
+      text-align: left;
+      transition: color 0.2s, background 0.2s, border-color 0.2s;
+    }
+    .filter-chip:hover {
+      color: var(--text);
+      background: var(--glow);
+      border-color: var(--border);
+    }
+    .filter-chip.active {
+      color: var(--accent);
+      background: rgba(198,167,94,0.08);
+      border-color: rgba(198,167,94,0.2);
+    }
+    .filter-chip:focus-visible { outline: 1px solid var(--accent); outline-offset: 2px; }
+    .filter-chip:active { transform: scale(0.98); }
+
+    .filter-chip-dot {
+      width: 5px; height: 5px;
+      border-radius: 50%;
+      background: var(--muted);
+      flex-shrink: 0;
+      transition: background 0.2s;
+    }
+    .filter-chip.active .filter-chip-dot { background: var(--accent); }
+
+    .filter-chip-count {
+      margin-left: auto;
+      font-size: 0.65rem;
+      font-weight: 700;
+      color: var(--muted);
+      opacity: 0.55;
+    }
+    .filter-chip.active .filter-chip-count { color: var(--accent); opacity: 0.7; }
+
+    .sidebar-divider {
+      height: 1px;
+      background: var(--border-sm);
+      margin: 1.5rem 0;
+    }
+
+    .sidebar-result {
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--muted);
+      opacity: 0.55;
+      padding: 0.4rem 0.85rem;
+    }
+    .sidebar-result span { color: var(--silver); opacity: 0.75; }
+
+    /* ── Main ── */
+    .research-main {
+      padding: 3rem 4rem 5rem;
+      background: var(--bg);
+      transition: background 0.35s ease;
+    }
+
+    .research-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 2rem;
+      padding-bottom: 1.5rem;
+      border-bottom: 1px solid var(--border-sm);
+    }
+
+    .research-toolbar-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.5rem;
+      font-weight: 300;
+      color: var(--primary);
+      letter-spacing: -0.01em;
+      transition: color 0.35s;
+    }
+    .research-toolbar-title em { font-style: italic; color: var(--accent); }
+
+    .research-toolbar-meta {
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    .research-toolbar-meta strong {
+      color: var(--silver);
+      font-weight: 700;
+    }
+
+    /* ── Active filter pills (shown above grid) ── */
+    .active-filters {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+      margin-bottom: 1.75rem;
+      min-height: 28px;
+    }
+
+    .active-filter-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-size: 0.65rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent);
+      background: rgba(198,167,94,0.1);
+      border: 1px solid rgba(198,167,94,0.22);
+      padding: 0.28rem 0.65rem;
+      border-radius: 2px;
+    }
+
+    .active-filter-pill button {
+      background: none;
+      border: none;
+      cursor: pointer;
+      color: var(--accent-2);
+      display: flex;
+      align-items: center;
+      padding: 0;
+      opacity: 0.7;
+      transition: opacity 0.2s;
+    }
+    .active-filter-pill button:hover { opacity: 1; }
+    .active-filter-pill button svg { width: 10px; height: 10px; }
+
+    .clear-all-btn {
+      font-size: 0.62rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--muted);
+      background: none;
+      border: none;
+      cursor: pointer;
+      font-family: 'Syne', sans-serif;
+      padding: 0.25rem 0;
+      transition: color 0.2s;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+    .clear-all-btn:hover { color: var(--text); }
+
+    /* ── Card Grid ── */
+    .research-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+      gap: 1px;
+      background: var(--border-sm);
+      overflow: visible;
+      border: 1px solid var(--border-sm);
+    }
+
+    /* ── Company Card ── */
+    .research-card {
+      --accent: var(--accent);
+      --card-mx: 50%;
+      --card-my: 50%;
+      background: var(--bg);
+      padding: 2.25rem 2.25rem 1.9rem;
+      position: relative;
+      overflow: hidden;
+      transition: background 0.25s, box-shadow 0.25s, transform 0.08s ease-out;
+      cursor: default;
+      transform-style: flat;
+      will-change: transform;
+    }
+
+    /* Inner mouse-tracking glow (gold, not holographic) */
+    .research-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(
+        circle 180px at var(--card-mx) var(--card-my),
+        rgba(198,167,94,0.1) 0%,
+        transparent 70%
+      );
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.3s;
+      z-index: 0;
+    }
+    .research-card:hover {
+      background: var(--bg-2);
+      box-shadow:
+        0 12px 40px -10px rgba(15,46,46,0.2),
+        0 0 0 1px var(--border);
+      z-index: 3;
+    }
+    .research-card:hover::before { opacity: 1; }
+
+    /* Keep card content above the glow layer */
+    .research-card > * { position: relative; z-index: 1; }
+
+    /* Left accent bar */
+    .research-card-bar {
+      position: absolute;
+      top: 0; left: 0; bottom: 0;
+      width: 2px;
+      background: var(--accent);
+      opacity: 0.5;
+      transition: opacity 0.3s;
+    }
+    .research-card:hover .research-card-bar { opacity: 1; }
+
+    /* Top glow on hover */
+    .research-card::after {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 1px;
+      background: linear-gradient(90deg, var(--accent), transparent);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.5s cubic-bezier(.22,1,.36,1);
+    }
+    .research-card:hover::after { transform: scaleX(1); }
+
+    /* Card top row */
+    .research-card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+      padding-left: 0.5rem;
+    }
+
+    .research-card-ticker {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 3.2rem;
+      font-weight: 300;
+      letter-spacing: -0.03em;
+      line-height: 1;
+      color: var(--primary);
+      margin-bottom: 0.25rem;
+      transition: color 0.35s;
+    }
+
+    .research-card-name {
+      font-size: 0.75rem;
+      font-weight: 500;
+      color: var(--muted);
+      letter-spacing: 0.01em;
+      line-height: 1.4;
+      max-width: 160px;
+    }
+
+    /* Tag chips on card */
+    .research-card-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.35rem;
+      justify-content: flex-end;
+      flex-shrink: 0;
+      max-width: 150px;
+      padding-top: 0.25rem;
+    }
+
+    .research-tag {
+      font-size: 0.58rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent);
+      border: 1px solid var(--accent);
+      padding: 0.18rem 0.5rem;
+      opacity: 0.8;
+      white-space: nowrap;
+      transition: opacity 0.2s;
+    }
+    .research-card:hover .research-tag { opacity: 1; }
+
+    /* Divider */
+    .research-card-divider {
+      height: 1px;
+      background: var(--border-sm);
+      margin: 0 0 1.25rem;
+    }
+
+    /* Excerpt */
+    .research-card-excerpt {
+      font-size: 0.855rem;
+      line-height: 1.75;
+      color: var(--muted);
+      margin-bottom: 1.75rem;
+      padding-left: 0.5rem;
+    }
+
+    /* Footer */
+    .research-card-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding-left: 0.5rem;
+    }
+
+    .research-card-meta { display: flex; flex-direction: column; gap: 0.12rem; }
+
+    .research-card-date-lbl {
+      font-size: 0.58rem;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--muted);
+      opacity: 0.55;
+    }
+
+    .research-card-date {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--silver);
+      letter-spacing: 0.02em;
+    }
+
+    /* CTA link */
+    .research-card-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--accent);
+      text-decoration: none;
+      transition: gap 0.25s cubic-bezier(.34,1.56,.64,1), color 0.2s;
+    }
+    .research-card-cta:hover { gap: 0.8rem; filter: brightness(1.15); }
+    .research-card-cta:focus-visible { outline: 1px solid var(--accent); outline-offset: 3px; }
+    .research-card-cta svg { width: 12px; height: 12px; }
+
+    /* ── Empty state ── */
+    .research-empty {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 6rem 2rem;
+      min-height: 420px;
+      gap: 1rem;
+    }
+
+    .research-empty-icon {
+      width: 60px; height: 60px;
+      color: var(--border);
+      margin-bottom: 0.75rem;
+    }
+
+    .research-empty-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2.2rem;
+      font-weight: 300;
+      color: var(--muted);
+      letter-spacing: -0.02em;
+    }
+
+    .research-empty-body {
+      font-size: 0.875rem;
+      line-height: 1.7;
+      color: var(--muted);
+      max-width: 340px;
+    }
+
+    .research-empty-btn {
+      margin-top: 0.5rem;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--accent);
+      background: transparent;
+      border: 1px solid rgba(198,167,94,0.25);
+      padding: 0.65rem 1.75rem;
+      cursor: pointer;
+      font-family: 'Syne', sans-serif;
+      border-radius: 1px;
+      transition: border-color 0.2s, color 0.2s, background 0.2s;
+    }
+    .research-empty-btn:hover { border-color: var(--accent); color: var(--accent-2); background: var(--glow); }
+    .research-empty-btn:focus-visible { outline: 1px solid var(--accent); outline-offset: 2px; }
+  </style>
+</head>
+<body>
+
+<!-- ═══ NAV ═══ -->
+<nav>
+  <a href="index.html" class="nav-brand">
+    <img src="brand_assets/Logo.png" alt="Alpha Advised">
+    <span class="nav-wordmark">Alpha Advised</span>
+  </a>
+  <div class="nav-links">
+    <a href="index.html#approach">Approach</a>
+    <a href="research.html" id="nav-research-link" class="nav-active">Research</a>
+  </div>
+</nav>
+
+<!-- ═══ PAGE HEADER ═══ -->
+<header class="research-header">
+  <div class="research-header-grid"></div>
+  <div class="research-header-content reveal">
+    <div class="section-tag">Alpha Advised</div>
+    <h1 class="research-title">Market <em>Research</em></h1>
+    <p class="research-subtitle">
+      Proprietary equity analysis on companies shaping the next decade of wealth creation. Filtered by sector, conviction, and time horizon.
+    </p>
+  </div>
+  <div class="research-header-label">Last updated March 2026</div>
+</header>
+
+<!-- ═══ RESEARCH BODY ═══ -->
+<div class="research-body">
+
+  <!-- SIDEBAR -->
+  <aside class="research-sidebar">
+    <div class="sidebar-section-title">Filter by Sector</div>
+
+    <div class="filter-group" id="filter-group-all">
+      <button class="filter-chip active" data-tag="all">
+        <span class="filter-chip-dot"></span>
+        All Research
+        <span class="filter-chip-count" id="count-all">0</span>
+      </button>
+    </div>
+
+    <div class="sidebar-divider"></div>
+
+    <div class="sidebar-section-title">Sectors</div>
+    <div class="filter-group" id="sector-filter-group">
+      <!-- Injected by JS -->
+    </div>
+
+    <div class="sidebar-divider"></div>
+
+    <div class="sidebar-result">
+      <span id="sidebar-count">0</span> companies shown
+    </div>
+  </aside>
+
+  <!-- MAIN -->
+  <main class="research-main">
+    <!-- Toolbar -->
+    <div class="research-toolbar reveal">
+      <div class="research-toolbar-title">
+        My <em>Coverage</em>
+      </div>
+      <div class="research-toolbar-meta">
+        Showing <strong id="toolbar-count">0</strong> of <strong id="toolbar-total">0</strong>
+      </div>
+    </div>
+
+    <!-- Active filter pills -->
+    <div class="active-filters" id="active-filters"></div>
+
+    <!-- Card grid -->
+    <div class="research-grid" id="research-grid"></div>
+
+    <!-- Empty state -->
+    <div class="research-empty" id="research-empty">
+      <div class="research-empty-icon">
+        <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.2">
+          <circle cx="22" cy="22" r="15"/>
+          <path d="M32 32l10 10"/>
+          <path d="M16 22h12M22 16v12" stroke-opacity="0.4"/>
+        </svg>
+      </div>
+      <div class="research-empty-title">No Research Found</div>
+      <p class="research-empty-body">No companies match the selected sector filters. Try a different combination or reset to view all coverage.</p>
+      <button class="research-empty-btn" id="empty-reset-btn">Clear All Filters</button>
+    </div>
+  </main>
+
+</div>
+
+<!-- ═══ FOOTER ═══ -->
+<footer>
+  <div class="footer-top">
+    <div>
+      <a href="index.html" class="footer-brand-logo">
+        <img src="brand_assets/Logo.png" alt="Alpha Advised">
+        <span>Alpha Advised</span>
+      </a>
+      <p class="footer-tagline">Precision-grade financial strategy for investors who refuse to settle for ordinary returns.</p>
+    </div>
+    <div>
+      <div class="footer-col-title">Services</div>
+      <ul class="footer-links-list">
+        <li><a href="index.html#approach">Portfolio Advisory</a></li>
+        <li><a href="index.html#approach">Wealth Architecture</a></li>
+        <li><a href="index.html#approach">Market Intelligence</a></li>
+        <li><a href="index.html#approach">Risk Management</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-col-title">Company</div>
+      <ul class="footer-links-list">
+        <li><a href="index.html#approach">Our Approach</a></li>
+        <li><a href="#">About Us</a></li>
+        <li><a href="research.html">Market Research</a></li>
+        <li><a href="#">Insights</a></li>
+        <li><a href="#">Careers</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-col-title">Contact</div>
+      <ul class="footer-links-list">
+        <li><a href="index.html#contact">Schedule a Call</a></li>
+        <li><a href="#">hello@alphaadvised.com</a></li>
+        <li><a href="#">Privacy Policy</a></li>
+        <li><a href="#">Disclosures</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div class="footer-copy">© 2026 Alpha Advised. All rights reserved. Investment advisory services involve risk.</div>
+    <div class="footer-social">
+      <a href="#" aria-label="LinkedIn">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+          <rect x="2" y="2" width="20" height="20" rx="3"/>
+          <path d="M7 10v7M7 7v.01M11 10v7M11 13a3 3 0 016 0v4"/>
+        </svg>
+      </a>
+      <a href="#" aria-label="Twitter/X">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+          <path d="M4 4l16 16M4 20L20 4"/>
+        </svg>
+      </a>
+      <a href="#" aria-label="Email">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+          <rect x="2" y="5" width="20" height="14" rx="2"/>
+          <path d="M2 7l10 8 10-8"/>
+        </svg>
+      </a>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // ═══════════════════════════════════════════════════
+  //  THEME TOGGLE
+  // ═══════════════════════════════════════════════════
+  const root  = document.documentElement;
+  const saved = localStorage.getItem('alpha-theme') || 'light';
+  root.dataset.theme = saved;
+
+  // ═══════════════════════════════════════════════════
+  //  DATA — edit this array to add / remove companies
+  // ═══════════════════════════════════════════════════
+  const SECTOR_ACCENTS = {
+    'Semiconductors': '#1A8FE8',  // blue
+    'Healthcare':     '#34D399',  // teal-green
+    'Mag 7':          '#FBBF24',  // amber
+    'Energy':         '#F97316',  // orange
+    'Financials':     '#A78BFA',  // violet
+    'Consumer':       '#F472B6',  // pink
+    'Defence':        '#94A3B8',  // slate
+  };
+
+  const companies = [
+    {
+      ticker:  'AMD',
+      name:    'Advanced Micro Devices, Inc.',
+      date:    'Feb 14, 2026',
+      tags:    ['Semiconductors'],
+      excerpt: "AMD's competitive positioning in the data center GPU market has materially strengthened with the MI300X ramp. Margin expansion trajectory and AI inference workload share gains underpin a differentiated risk/reward profile versus consensus estimates.",
+      link:    '#'
+    },
+    {
+      ticker:  'NVDA',
+      name:    'NVIDIA Corporation',
+      date:    'Jan 28, 2026',
+      tags:    ['Semiconductors', 'Mag 7'],
+      excerpt: "NVIDIA's Blackwell architecture has reset the ceiling for data center compute density. With sovereign AI infrastructure spend accelerating globally, the competitive moat in the CUDA ecosystem lock-in remains structurally underappreciated by the market.",
+      link:    '#'
+    },
+    {
+      ticker:  'LLY',
+      name:    'Eli Lilly and Company',
+      date:    'Jan 10, 2026',
+      tags:    ['Healthcare'],
+      excerpt: "Lilly's GLP-1 franchise with tirzepatide represents a generational platform, not a product cycle. Supply constraint resolution in 2026 and obesity indication expansion into cardiovascular outcomes position LLY as a decade-long compounder.",
+      link:    '#'
+    }
+  ];
+
+  // ═══════════════════════════════════════════════════
+  //  STATE
+  // ═══════════════════════════════════════════════��═══
+  let activeTags = new Set();
+
+  // ═══════════════════════════════════════════════════
+  //  RENDER — Cards
+  // ═══════════════════════════════════════════════════
+  function getAccent(tags) {
+    return SECTOR_ACCENTS[tags[0]] || '#C6A75E';
+  }
+
+  function renderCard(company) {
+    const accent  = getAccent(company.tags);
+    const tagHTML = company.tags
+      .map(t => `<span class="research-tag" style="color:${SECTOR_ACCENTS[t]||'#C6A75E'};border-color:${SECTOR_ACCENTS[t]||'#C6A75E'}">${t}</span>`)
+      .join('');
+
+    return `
+      <article class="research-card reveal"
+               data-tags='${JSON.stringify(company.tags)}'
+               style="--accent: ${accent}">
+        <div class="research-card-bar"></div>
+        <div class="research-card-top">
+          <div>
+            <div class="research-card-ticker">${company.ticker}</div>
+            <div class="research-card-name">${company.name}</div>
+          </div>
+          <div class="research-card-tags">${tagHTML}</div>
+        </div>
+        <div class="research-card-divider"></div>
+        <p class="research-card-excerpt">${company.excerpt}</p>
+        <div class="research-card-footer">
+          <div class="research-card-meta">
+            <span class="research-card-date-lbl">Analysis Date</span>
+            <span class="research-card-date">${company.date}</span>
+          </div>
+          <a href="${company.link}" class="research-card-cta">
+            Open Analysis
+            <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5">
+              <path d="M2 6h8M7 3l3 3-3 3"/>
+            </svg>
+          </a>
+        </div>
+      </article>`;
+  }
+
+  function renderAllCards() {
+    const grid = document.getElementById('research-grid');
+    grid.innerHTML = companies.map(renderCard).join('');
+    // Re-attach tilt after render (initCardTilt may not exist yet on first call)
+    if (typeof initCardTilt === 'function') initCardTilt();
+  }
+
+  // ═══════════════════════════════════════════════════
+  //  RENDER — Sidebar chips (auto-generated from data)
+  // ═══════════════════════════════════════════════════
+  function buildSidebarChips() {
+    // Count each tag
+    const tagCounts = {};
+    companies.forEach(c => {
+      c.tags.forEach(t => { tagCounts[t] = (tagCounts[t] || 0) + 1; });
+    });
+
+    // Update "All" count
+    document.getElementById('count-all').textContent = companies.length;
+
+    // Build sector chips
+    const container = document.getElementById('sector-filter-group');
+    container.innerHTML = Object.entries(tagCounts)
+      .sort(([a], [b]) => a.localeCompare(b))
+      .map(([tag, count]) => `
+        <button class="filter-chip" data-tag="${tag}">
+          <span class="filter-chip-dot" style="background:${SECTOR_ACCENTS[tag] || '#C6A75E'}"></span>
+          ${tag}
+          <span class="filter-chip-count">${count}</span>
+        </button>`
+      ).join('');
+  }
+
+  // ═══════════════════════════════════════════════════
+  //  FILTER — Logic
+  // ═══════════════════════════════════════════════════
+  function applyFilters() {
+    const cards = document.querySelectorAll('.research-card');
+    let visible = 0;
+
+    cards.forEach(card => {
+      const cardTags = JSON.parse(card.dataset.tags);
+      const show = activeTags.size === 0 || cardTags.some(t => activeTags.has(t));
+      card.style.display = show ? '' : 'none';
+      if (show) visible++;
+    });
+
+    // Update counts
+    const total = companies.length;
+    document.getElementById('sidebar-count').textContent   = visible;
+    document.getElementById('toolbar-count').textContent   = visible;
+    document.getElementById('toolbar-total').textContent   = total;
+    document.getElementById('count-all').textContent       = total;
+
+    // Empty state
+    document.getElementById('research-empty').style.display =
+      visible === 0 ? 'flex' : 'none';
+
+    // "All" chip state
+    const allChip = document.querySelector('.filter-chip[data-tag="all"]');
+    allChip.classList.toggle('active', activeTags.size === 0);
+
+    // Active filter pills above grid
+    renderActivePills();
+  }
+
+  function renderActivePills() {
+    const container = document.getElementById('active-filters');
+    if (activeTags.size === 0) { container.innerHTML = ''; return; }
+
+    const pills = [...activeTags].map(tag => `
+      <span class="active-filter-pill">
+        ${tag}
+        <button onclick="removeTag('${tag}')" aria-label="Remove ${tag} filter">
+          <svg viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M2 2l6 6M8 2l-6 6"/>
+          </svg>
+        </button>
+      </span>`).join('');
+
+    container.innerHTML = pills +
+      `<button class="clear-all-btn" onclick="clearAll()">Clear all</button>`;
+  }
+
+  // ═══════════════════════════════════════════════════
+  //  FILTER — Event wiring
+  // ═══════════════════════════════════════════════════
+  function initFilterChips() {
+    document.addEventListener('click', e => {
+      const chip = e.target.closest('.filter-chip');
+      if (!chip) return;
+
+      const tag = chip.dataset.tag;
+
+      if (tag === 'all') {
+        clearAll();
+        return;
+      }
+
+      // Toggle tag
+      if (activeTags.has(tag)) {
+        activeTags.delete(tag);
+        chip.classList.remove('active');
+      } else {
+        activeTags.add(tag);
+        chip.classList.add('active');
+      }
+
+      // Auto-revert to "All" if nothing active
+      if (activeTags.size === 0) {
+        document.querySelector('.filter-chip[data-tag="all"]').classList.add('active');
+      } else {
+        document.querySelector('.filter-chip[data-tag="all"]').classList.remove('active');
+      }
+
+      applyFilters();
+    });
+  }
+
+  function removeTag(tag) {
+    activeTags.delete(tag);
+    const chip = document.querySelector(`.filter-chip[data-tag="${tag}"]`);
+    if (chip) chip.classList.remove('active');
+    if (activeTags.size === 0) {
+      document.querySelector('.filter-chip[data-tag="all"]').classList.add('active');
+    }
+    applyFilters();
+  }
+
+  function clearAll() {
+    activeTags.clear();
+    document.querySelectorAll('.filter-chip').forEach(c => c.classList.remove('active'));
+    document.querySelector('.filter-chip[data-tag="all"]').classList.add('active');
+    applyFilters();
+  }
+
+  // Empty-state reset button
+  document.getElementById('empty-reset-btn').addEventListener('click', clearAll);
+
+  // ═══════════════════════════════════════════════════
+  //  REVEAL — Scroll animation (mirrors index.html)
+  // ═══════════════════════════════════════════════════
+  function initReveal() {
+    const els = document.querySelectorAll('.reveal:not(.observed)');
+    const obs = new IntersectionObserver(entries => {
+      entries.forEach(e => {
+        if (e.isIntersecting) { e.target.classList.add('in'); obs.unobserve(e.target); }
+      });
+    }, { threshold: 0.05, rootMargin: '0px 0px 300px 0px' });
+
+    els.forEach(el => { el.classList.add('observed'); obs.observe(el); });
+
+    // Fallback for screenshots
+    setTimeout(() => {
+      document.querySelectorAll('.reveal:not(.in)').forEach(el => el.classList.add('in'));
+    }, 200);
+  }
+
+  // ═══════════════════════════════════════════════════
+  //  TILT — 3D perspective follow-mouse on cards
+  // ═══════════════════════════════════════════════════
+  function initCardTilt() {
+    document.querySelectorAll('.research-card').forEach(card => {
+      card.addEventListener('mousemove', e => {
+        const rect  = card.getBoundingClientRect();
+        const x     = e.clientX - rect.left;
+        const y     = e.clientY - rect.top;
+        const cx    = rect.width  / 2;
+        const cy    = rect.height / 2;
+        // Max ±3 degrees
+        const rotX  = ((y - cy) / cy) * -3;
+        const rotY  = ((x - cx) / cx) *  3;
+
+        card.style.transform =
+          `perspective(900px) rotateX(${rotX}deg) rotateY(${rotY}deg) scale(1.008)`;
+
+        // Warm glow tracks cursor
+        card.style.setProperty('--card-mx', `${(x / rect.width)  * 100}%`);
+        card.style.setProperty('--card-my', `${(y / rect.height) * 100}%`);
+      });
+
+      card.addEventListener('mouseleave', () => {
+        card.style.transform =
+          'perspective(900px) rotateX(0deg) rotateY(0deg) scale(1)';
+        card.style.setProperty('--card-mx', '50%');
+        card.style.setProperty('--card-my', '50%');
+      });
+    });
+  }
+
+  // ═══════════════════════════════════════════════════
+  //  INIT
+  // ═══════════════════════════════════════════════════
+  document.addEventListener('DOMContentLoaded', () => {
+    renderAllCards();
+    buildSidebarChips();
+    initReveal();
+    initFilterChips();
+    applyFilters();
+    initCardTilt();
+  });
+</script>
+
+</body>
+</html>

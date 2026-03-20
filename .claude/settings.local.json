@@ -1,0 +1,8 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(\"C:/Program Files/nodejs/node.exe\" screenshot.mjs http://localhost:3000 final-index)",
+      "Bash(\"C:/Program Files/nodejs/node.exe\" screenshot.mjs http://localhost:3000/research.html final-research)"
+    ]
+  }
+}

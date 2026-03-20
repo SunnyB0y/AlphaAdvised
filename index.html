@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Alpha Advised</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Syne:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    /* ══════════════════════════════════
+       MOUSE POSITION (set via JS)
+    ══════════════════════════════════ */
+    :root {
+      --mx: -600px;
+      --my: -600px;
+    }
+
+    /* ══════════════════════════════════
+       DESIGN TOKENS
+    ══════════════════════════════════ */
+    :root, [data-theme="light"] {
+      --bg:           #F8F6F1;
+      --primary:      #0F2E2E;
+      --secondary:    #184D47;
+      --accent:       #C6A75E;
+      --text:         #222222;
+      --muted:        #7A8B88;
+      --border:       rgba(15,46,46,0.1);
+      --border-sm:    rgba(15,46,46,0.05);
+      --surface:      rgba(248,246,241,0.88);
+      --grid-dim:     rgba(15,46,46,0.065);
+      --grid-bright:  rgba(15,46,46,0.24);
+      --glow:         rgba(198,167,94,0.12);
+    }
+
+    [data-theme="dark"] {
+      --bg:           #0C2020;
+      --primary:      #EDE9E2;
+      --secondary:    #C6A75E;
+      --accent:       #C6A75E;
+      --text:         #EDE9E2;
+      --muted:        #5E8080;
+      --border:       rgba(198,167,94,0.12);
+      --border-sm:    rgba(198,167,94,0.06);
+      --surface:      rgba(12,32,32,0.9);
+      --grid-dim:     rgba(198,167,94,0.052);
+      --grid-bright:  rgba(198,167,94,0.21);
+      --glow:         rgba(198,167,94,0.09);
+    }
+
+    /* ══════════════════════════════════
+       RESET & BASE
+    ══════════════════════════════════ */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html, body {
+      height: 100%;
+      overflow: hidden;
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Syne', sans-serif;
+      -webkit-font-smoothing: antialiased;
+      transition: background 0.4s ease, color 0.4s ease;
+    }
+
+    /* ══════════════════════════════════
+       GRID — THREE LAYERS
+    ══════════════════════════════════ */
+
+    /* Layer 1: Dim, blurred grid — ambient texture */
+    .grid-dim {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      background-image:
+        linear-gradient(var(--grid-dim) 1px, transparent 1px),
+        linear-gradient(90deg, var(--grid-dim) 1px, transparent 1px);
+      background-size: 46px 46px;
+      filter: blur(0.75px);
+    }
+
+    /* Layer 2: Bright, sharp grid — revealed at cursor only */
+    .grid-bright {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      background-image:
+        linear-gradient(var(--grid-bright) 1px, transparent 1px),
+        linear-gradient(90deg, var(--grid-bright) 1px, transparent 1px);
+      background-size: 46px 46px;
+      mask-image:
+        radial-gradient(circle 210px at var(--mx) var(--my),
+          black 0%, black 25%, transparent 72%);
+      -webkit-mask-image:
+        radial-gradient(circle 210px at var(--mx) var(--my),
+          black 0%, black 25%, transparent 72%);
+    }
+
+    /* Layer 3: Warm glow halo at cursor */
+    .grid-glow {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      background: radial-gradient(
+        circle 320px at var(--mx) var(--my),
+        var(--glow) 0%,
+        transparent 68%
+      );
+    }
+
+    /* ══════════════════════════════════
+       NAV
+    ══════════════════════════════════ */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 200;
+      height: 3.75rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 3.5rem;
+      background: var(--surface);
+      backdrop-filter: blur(28px);
+      -webkit-backdrop-filter: blur(28px);
+      border-bottom: 1px solid var(--border);
+      transition: background 0.4s, border-color 0.4s;
+    }
+
+    .nav-wordmark {
+      font-family: 'Syne', sans-serif;
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--primary);
+      transition: color 0.4s;
+      user-select: none;
+    }
+
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 2rem;
+    }
+
+    .nav-link {
+      font-size: 0.65rem;
+      font-weight: 600;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--muted);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+    .nav-link:hover { color: var(--primary); }
+
+    .theme-toggle {
+      background: none;
+      border: 1px solid var(--border);
+      cursor: pointer;
+      color: var(--muted);
+      width: 30px;
+      height: 30px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 1px;
+      transition: border-color 0.2s, color 0.2s, background 0.2s;
+      flex-shrink: 0;
+    }
+    .theme-toggle:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+      background: rgba(198,167,94,0.06);
+    }
+    .theme-toggle svg { width: 13px; height: 13px; }
+    .theme-toggle .icon-sun  { display: none; }
+    .theme-toggle .icon-moon { display: block; }
+    [data-theme="dark"] .theme-toggle .icon-sun  { display: block; }
+    [data-theme="dark"] .theme-toggle .icon-moon { display: none; }
+
+    /* ══════════════════════════════════
+       MAIN — CENTERED CONTENT
+    ══════════════════════════════════ */
+    .main {
+      position: fixed;
+      top: 3.75rem;
+      left: 0; right: 0;
+      bottom: 0;
+      z-index: 10;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      user-select: none;
+      pointer-events: none;
+    }
+
+    /* ── Firm name ── */
+    .firm-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(3.8rem, 7.5vw, 7rem);
+      font-weight: 300;
+      letter-spacing: -0.035em;
+      line-height: 1;
+      color: var(--primary);
+      text-align: center;
+      transition: color 0.4s;
+      opacity: 0;
+      animation: riseIn 1s 0.26s cubic-bezier(.22,1,.36,1) forwards;
+    }
+
+    @keyframes riseIn {
+      from { opacity: 0; transform: translateY(12px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+  </style>
+</head>
+<body>
+
+<!-- ═══ GRID (3 layers) ═══ -->
+<div class="grid-dim"    aria-hidden="true"></div>
+<div class="grid-bright" aria-hidden="true"></div>
+<div class="grid-glow"   aria-hidden="true"></div>
+
+<!-- ═══ NAV ═══ -->
+<nav>
+  <span class="nav-wordmark">Alpha Advised</span>
+  <div class="nav-right">
+    <a href="#" class="nav-link">Approach</a>
+    <a href="research.html" class="nav-link">Research</a>
+    <button class="theme-toggle" id="theme-toggle" aria-label="Toggle theme">
+      <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+        <path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/>
+      </svg>
+      <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+        <circle cx="12" cy="12" r="5"/>
+        <path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/>
+      </svg>
+    </button>
+  </div>
+</nav>
+
+<!-- ═══ MAIN ═══ -->
+<main class="main">
+  <h1 class="firm-name">Alpha Advised</h1>
+</main>
+
+
+<script>
+  // ── Theme ─────────────────────────────────
+  const root   = document.documentElement;
+  const toggle = document.getElementById('theme-toggle');
+  root.dataset.theme = localStorage.getItem('alpha-theme') || 'light';
+  toggle.addEventListener('click', () => {
+    const next = root.dataset.theme === 'dark' ? 'light' : 'dark';
+    root.dataset.theme = next;
+    localStorage.setItem('alpha-theme', next);
+  });
+
+  // ── Mouse → grid spotlight ─────────────────
+  document.addEventListener('mousemove', e => {
+    root.style.setProperty('--mx', e.clientX + 'px');
+    root.style.setProperty('--my', e.clientY + 'px');
+  });
+  document.addEventListener('mouseleave', () => {
+    root.style.setProperty('--mx', '-600px');
+    root.style.setProperty('--my', '-600px');
+  });
+
+</script>
+
+</body>
+</html>
